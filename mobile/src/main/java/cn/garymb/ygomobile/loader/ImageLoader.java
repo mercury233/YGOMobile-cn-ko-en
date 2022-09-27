@@ -145,20 +145,23 @@ public class ImageLoader implements Closeable {
         resource.error(R.drawable.unknown);
         resource.transition(DrawableTransitionOptions.withCrossFade());
         //都改为原图
-//        if (type != Type.origin) {
-//            int[] size = null;
-//            switch (type) {
-//                case small:
-//                    size = Constants.CORE_SKIN_CARD_SMALL_SIZE;
-//                    break;
-//                case middle:
-//                    size = Constants.CORE_SKIN_CARD_MIDDLE_SIZE;
-//                    break;
-//            }
-//            if (size != null) {
-//                resource.override(size[0], size[1]);
-//            }
-//        }
+        if (type != Type.origin) {
+            int[] size = null;
+            switch (type) {
+                case mini:
+                    size = Constants.CORE_SKIN_CARD_MINI_SIZE;
+                    break;
+                case small:
+                    size = Constants.CORE_SKIN_CARD_SMALL_SIZE;
+                    break;
+                case middle:
+                    size = Constants.CORE_SKIN_CARD_MIDDLE_SIZE;
+                    break;
+            }
+            if (size != null) {
+                resource.override(size[0], size[1]);
+            }
+        }
         if (signature != null) {
             resource.signature(signature);
         }

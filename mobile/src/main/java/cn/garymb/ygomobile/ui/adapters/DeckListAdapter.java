@@ -77,11 +77,11 @@ public class DeckListAdapter<T extends TextSelect> extends BaseQuickAdapter<T, D
         //item是deckFile类型
         this.deckFile = (DeckFile) item;
         holder.deckName.setText(item.getName());
+        //加载卡组第一张卡的图
+        imageLoader.bindImage(holder.cardImage, deckFile.getFirstCode(), ImageLoader.Type.small);
         if (!deckFile.getTypeName().equals(YGOUtil.s(R.string.category_pack))) {
             //预读卡组信息
             this.deckInfo = mDeckLoader.readDeck(mCardLoader, deckFile.getPathFile(), mLimitList);
-            //加载卡组第一张卡的图
-            imageLoader.bindImage(holder.cardImage, deckFile.getFirstCode(), ImageLoader.Type.small);
             //填入内容
             holder.main.setText(String.valueOf(deckInfo.getMainCount()));
             if (deckInfo.getMainCount() < 40) {
